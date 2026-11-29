@@ -1,0 +1,16 @@
+services:
+  drill:
+    build: .
+    image: split-order-drill:1.0.0
+    container_name: split-order-drill
+    ports:
+      - "8000:8000"
+    environment:
+      # 价格/报价单位均为整数分；数据库路径固定在挂载卷内
+      DRILL_DB: /data/drill.db
+    volumes:
+      - drill-data:/data
+    restart: unless-stopped
+
+volumes:
+  drill-data:
